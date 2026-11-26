@@ -1,0 +1,7 @@
+# local runtime
+.venv/
+__pycache__/
+*.pyc
+
+# user-specific configuration (copy of config.example.toml)
+config/config.toml

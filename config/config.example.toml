@@ -1,0 +1,53 @@
+# LaptopGuard configuration. Secrets are NOT here; they live in the OS keyring.
+
+[telegram]
+allowed_user_id = 100000000        # your numeric user id
+allowed_chat_id = 100000000        # must equal the private chat with the bot
+
+[monitor]
+process_poll_seconds = 2.0
+min_process_lifetime_seconds = 3.0
+ignore_processes = [
+  "python.exe", "pythonw.exe", "conhost.exe", "svchost.exe", "explorer.exe",
+  "searchhost.exe", "startmenuexperiencehost.exe", "textinputhost.exe",
+  "shellexperiencehost.exe", "backgroundtaskhost.exe", "systemsettings.exe",
+]
+
+[files]
+# Case-insensitive globs; both the file name and the full path are tested.
+ignore_globs = [
+  "*.tmp", "*.temp", "*.log", "*.lock", "*.crdownload", "*.part",
+  "*.db-wal", "*.db-shm", "thumbs.db", "desktop.ini",
+]
+
+[runtime]
+heartbeat_seconds = 20
+heartbeat_stale_seconds = 180
+config_reload_seconds = 30
+queue_max_rows = 5000
+queue_max_age_hours = 72
+
+[security]
+rate_limit_per_minute = 30
+sensitive_limit_count = 5
+sensitive_limit_window_seconds = 600
+step_timeout_seconds = 60
+
+[camera]
+index = 0
+warmup_frames = 8
+timeout_seconds = 15
+max_width = 1280
+
+# Only these folders are watched. Keep the list tight; recursive is per folder.
+[[folders]]
+path = "%USERPROFILE%\\Documents"
+recursive = true
+
+[[folders]]
+path = "%USERPROFILE%\\Desktop"
+recursive = true
+
+[[folders]]
+path = "%USERPROFILE%\\Downloads"
+recursive = false

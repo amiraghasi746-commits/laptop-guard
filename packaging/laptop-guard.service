@@ -1,0 +1,21 @@
+[Unit]
+Description=LaptopGuard monitor (user service)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/laptop-guard
+ExecStart=%h/laptop-guard/.venv/bin/python -m guard.cli run
+Restart=always
+RestartSec=10
+# least privilege
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/.local/state/laptop-guard
+# camera + keyring need the session DBus
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+
+[Install]
+WantedBy=default.target

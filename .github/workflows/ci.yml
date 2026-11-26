@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+      - name: Compile all modules
+        run: python -m compileall -q guard scripts tests
+      - name: Smoke tests (masking, audit chain, TOTP replay, queue, config)
+        run: python tests/smoke_test.py
+      - name: Transport tests (multipart upload, 429 retry, 401)
+        run: python tests/api_test.py
+      - name: Bot flow test (two-factor /image FSM with fakes)
+        run: python tests/bot_flow_test.py
+      - name: Monitor test (real file + app events)
+        run: python tests/monitor_test.py
